@@ -1,4 +1,4 @@
-# Secrets and local config (Практика №6)
+# Secrets and local config
 .env
 .env.local
 *.env

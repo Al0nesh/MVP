@@ -1,4 +1,4 @@
-# Практика №6: воспроизводимое развёртывание.
+# Reproducible MVP deployment.
 # 1) cp .env.example .env  &&  отредактируйте JWT_SECRET
 # 2) docker compose up --build
 

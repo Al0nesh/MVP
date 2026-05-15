@@ -1,5 +1,5 @@
 """
-Bulk seed: >= 200 rows across core tables (Практика №6 — объём данных в БД).
+Bulk seed: >= 200 rows across core tables (MVP DB dataset volume).
 
 Run after seed.py (or standalone — creates tables).
   .venv\\Scripts\\python scripts\\seed_bulk.py
