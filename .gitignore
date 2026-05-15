@@ -1,0 +1,28 @@
+# Secrets and local config (Практика №6)
+.env
+.env.local
+*.env
+!.env.example
+
+# SQLite / runtime data
+*.db
+*.db-journal
+data/
+
+# Logs
+logs/
+*.log
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp

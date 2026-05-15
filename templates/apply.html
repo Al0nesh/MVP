@@ -1,0 +1,39 @@
+{% extends "_base.html" %}
+{% block content %}
+  <section class="card span2">
+    <h2>Подача заявки на зачисление</h2>
+    <p class="muted">Эта форма публичная (без входа). После отправки деканат увидит заявку и сможет её одобрить.</p>
+  </section>
+
+  <section class="card span2">
+    <div class="cols">
+      <div>
+        <div class="row">
+          <label>ФИО</label>
+          <input id="appFullName" type="text" placeholder="Иванов Иван Иванович" />
+        </div>
+        <div class="row">
+          <label>email</label>
+          <input id="appEmail" type="email" placeholder="student@example.com" />
+        </div>
+        <div class="row">
+          <label>программа</label>
+          <input id="appProgram" type="text" placeholder="Информатика" />
+        </div>
+        <div class="actions">
+          <button id="btnSubmitApp" class="primary">Отправить заявку</button>
+        </div>
+      </div>
+      <div>
+        <h3>Ответ сервера</h3>
+        <pre id="appSubmitOut" class="out"></pre>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/common.js"></script>
+  <script src="/static/apply.js"></script>
+{% endblock %}
+

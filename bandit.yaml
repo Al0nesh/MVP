@@ -1,0 +1,5 @@
+skips: []
+exclude_dirs:
+  - .venv
+  - venv
+  - __pycache__

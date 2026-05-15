@@ -1,0 +1,67 @@
+{% extends "_base.html" %}
+{% block content %}
+  <section class="card span2">
+    <h2>Оценки</h2>
+    <p class="muted">Нужен вход преподавателя или деканата. Преподаватель видит только свои оценки, деканат — все.</p>
+  </section>
+
+  <section class="card">
+    <h2>Вход</h2>
+    <div class="row">
+      <label>email</label>
+      <input id="loginEmail" type="email" placeholder="teacher@example.com" autocomplete="username" />
+    </div>
+    <div class="row">
+      <label>password</label>
+      <input id="loginPassword" type="password" placeholder="********" autocomplete="current-password" />
+    </div>
+    <div class="actions">
+      <button id="btnLogin" class="primary">Войти</button>
+      <button id="btnLogout" class="ghost">Выйти</button>
+    </div>
+    <div class="pill">
+      <span class="k">me</span>
+      <span id="meState" class="v">—</span>
+    </div>
+  </section>
+
+  <section class="card span2">
+    <div class="cols">
+      <div>
+        <h2>Выставление / изменение</h2>
+        <div class="row">
+          <label>enrollment_id</label>
+          <input id="gradeEnrollmentId" type="number" placeholder="1" />
+        </div>
+        <div class="row">
+          <label>value (0..100)</label>
+          <input id="gradeValue" type="number" min="0" max="100" placeholder="85" />
+        </div>
+        <div class="actions">
+          <button id="btnCreateGrade" class="primary">Поставить оценку</button>
+        </div>
+
+        <div class="row inline3">
+          <input id="gradeId" type="number" placeholder="grade_id" />
+          <input id="gradeNewValue" type="number" min="0" max="100" placeholder="90" />
+          <button id="btnUpdateGrade" class="ghost">Изменить</button>
+        </div>
+      </div>
+      <div>
+        <h2>Просмотр оценок студента</h2>
+        <div class="row inline">
+          <input id="gradesStudentId" type="number" placeholder="student_id" />
+          <button id="btnLoadStudentGrades" class="ghost">Показать</button>
+        </div>
+        <pre id="gradesOut" class="out"></pre>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/common.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/grades.js"></script>
+{% endblock %}
+

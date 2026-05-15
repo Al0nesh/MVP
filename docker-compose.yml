@@ -1,0 +1,21 @@
+# Практика №6: воспроизводимое развёртывание.
+# 1) cp .env.example .env  &&  отредактируйте JWT_SECRET
+# 2) docker compose up --build
+
+services:
+  web:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/mvp.db
+      LOG_DIR: /app/logs
+    volumes:
+      - mvp_data:/app/data
+      - mvp_logs:/app/logs
+
+volumes:
+  mvp_data:
+  mvp_logs:

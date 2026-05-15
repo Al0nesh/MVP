@@ -1,0 +1,60 @@
+{% extends "_base.html" %}
+{% block content %}
+  <section class="card span2">
+    <h2>Навигация</h2>
+    <p class="muted">Выберите нужный сценарий. Авторизация (JWT) нужна для страниц деканата и оценок.</p>
+    <div class="navcards">
+      <a class="navcard" href="/apply">
+        <div class="navtitle">Подача заявки</div>
+        <div class="navdesc">Публично: ФИО, email, программа</div>
+      </a>
+      <a class="navcard" href="/dean">
+        <div class="navtitle">Деканат</div>
+        <div class="navdesc">Список заявок → одобрение → запись студента</div>
+      </a>
+      <a class="navcard" href="/grades">
+        <div class="navtitle">Оценки</div>
+        <div class="navdesc">Выставление и просмотр успеваемости</div>
+      </a>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Вход</h2>
+    <p class="muted">JWT хранится локально (localStorage) для удобства тестирования.</p>
+    <div class="row">
+      <label>email</label>
+      <input id="loginEmail" type="email" placeholder="dean@example.com" autocomplete="username" />
+    </div>
+    <div class="row">
+      <label>password</label>
+      <input id="loginPassword" type="password" placeholder="********" autocomplete="current-password" />
+    </div>
+    <div class="actions">
+      <button id="btnLogin" class="primary">Войти</button>
+      <button id="btnLogout" class="ghost">Выйти</button>
+    </div>
+    <div class="pill">
+      <span class="k">token</span>
+      <span id="tokenState" class="v">—</span>
+    </div>
+    <div class="pill">
+      <span class="k">me</span>
+      <span id="meState" class="v">—</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Первый запуск</h2>
+    <p class="muted">Если пользователей ещё нет, зарегистрируйте первого декана запросом к API (curl, Postman и т.п.).</p>
+    <div class="small">
+      <code>POST /auth/register</code> (role=dean)
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/common.js"></script>
+  <script src="/static/auth.js"></script>
+{% endblock %}
+

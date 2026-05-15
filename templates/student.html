@@ -1,0 +1,60 @@
+{% extends "_base.html" %}
+{% block content %}
+  <section class="card span2">
+    <h2>Карточка студента</h2>
+    <p class="muted">Доступно только деканату (role=dean).</p>
+    <div class="pill">
+      <span class="k">student_id</span>
+      <span class="v">{{ student_id }}</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Вход</h2>
+    <div class="row">
+      <label>email</label>
+      <input id="loginEmail" type="email" placeholder="dean@example.com" autocomplete="username" />
+    </div>
+    <div class="row">
+      <label>password</label>
+      <input id="loginPassword" type="password" placeholder="********" autocomplete="current-password" />
+    </div>
+    <div class="actions">
+      <button id="btnLogin" class="primary">Войти</button>
+      <button id="btnLogout" class="ghost">Выйти</button>
+    </div>
+    <div class="pill">
+      <span class="k">me</span>
+      <span id="meState" class="v">—</span>
+    </div>
+  </section>
+
+  <section class="card span2">
+    <div class="cols">
+      <div>
+        <h2>Данные студента</h2>
+        <div class="actions">
+          <button id="btnLoadStudent" class="ghost">Обновить</button>
+        </div>
+        <pre id="studentOut" class="out"></pre>
+      </div>
+      <div>
+        <h2>Зачисления</h2>
+        <div class="actions">
+          <button id="btnLoadEnrollments" class="ghost">Обновить</button>
+        </div>
+        <pre id="enrollmentsOut" class="out"></pre>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script>
+    window.__STUDENT_ID__ = {{ student_id }};
+  </script>
+  <script src="/static/common.js"></script>
+  <script src="/static/auth.js"></script>
+  <script src="/static/student.js"></script>
+{% endblock %}
+
